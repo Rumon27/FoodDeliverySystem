@@ -2,6 +2,7 @@
 #include <iomanip>
 #include <memory>
 #include <string>
+
 #include "decorator/Pizza.h"
 #include "decorator/CheeseDecorator.h"
 #include "decorator/ChickenDecorator.h"
@@ -10,31 +11,35 @@
 #include "interpreter/StudentExpression.h"
 #include "interpreter/OrderExpression.h"
 #include "interpreter/AndExpression.h"
+
 #include "facade/OrderFacade.h"
+
 using namespace std;
 
-void printLine() {
+void printLine()
+{
     cout << "========================================\n";
 }
 
-void displayFoodInfo(const std::unique_ptr<Food>& food) {
-
+void displayFoodInfo(const unique_ptr<Food>& food)
+{
     cout << "\n----------------------------------------\n";
+
     cout << "Current Food: "
-              << food->getDescription()
-              << '\n';
+         << food->getDescription()
+         << '\n';
 
     cout << "Current Price: "
-              << fixed
-              << setprecision(2)
-              << food->getPrice()
-              << " Tk\n";
+         << fixed
+         << setprecision(2)
+         << food->getPrice()
+         << " Tk\n";
 
     cout << "----------------------------------------\n";
 }
 
-int main() {
-
+int main()
+{
     printLine();
     cout << "       ONLINE FOOD ORDERING SYSTEM\n";
     printLine();
@@ -67,8 +72,8 @@ int main() {
     cout << "\nAdd Cheese (+50 Tk)? (Y/N): ";
     cin >> choice;
 
-    if (choice == 'Y' || choice == 'y') {
-
+    if (choice == 'Y' || choice == 'y')
+    {
         food =
             make_unique<CheeseDecorator>(
                 move(food)
@@ -78,8 +83,8 @@ int main() {
     cout << "Add Chicken (+80 Tk)? (Y/N): ";
     cin >> choice;
 
-    if (choice == 'Y' || choice == 'y') {
-
+    if (choice == 'Y' || choice == 'y')
+    {
         food =
             make_unique<ChickenDecorator>(
                 move(food)
@@ -89,8 +94,8 @@ int main() {
     cout << "Add Mushroom (+40 Tk)? (Y/N): ";
     cin >> choice;
 
-    if (choice == 'Y' || choice == 'y') {
-
+    if (choice == 'Y' || choice == 'y')
+    {
         food =
             make_unique<MushroomDecorator>(
                 move(food)
@@ -111,7 +116,6 @@ int main() {
             isStudent
         );
 
-
     unique_ptr<Expression> orderExpression =
         make_unique<OrderExpression>(
             subtotal
@@ -130,18 +134,8 @@ int main() {
 
     const double DISCOUNT_RATE = 0.10;
 
-    if (discountEligible) {
-
-        discountAmount =
-            subtotal * DISCOUNT_RATE;
-    }
-
-    double discountAmount = 0.0;
-
-    const double DISCOUNT_RATE = 0.10;
-
-    if (discountEligible) {
-
+    if (discountEligible)
+    {
         discountAmount =
             subtotal * DISCOUNT_RATE;
     }
@@ -155,38 +149,38 @@ int main() {
     printLine();
 
     cout << "Customer: "
-              << customerName
-              << '\n';
+         << customerName
+         << '\n';
 
     cout << "Food: "
-              << food->getDescription()
-              << '\n';
+         << food->getDescription()
+         << '\n';
 
     cout << "Subtotal: "
-              << fixed
-              << setprecision(2)
-              << subtotal
-              << " Tk\n";
+         << fixed
+         << setprecision(2)
+         << subtotal
+         << " Tk\n";
 
     cout << "Student: "
-              << (isStudent ? "YES" : "NO")
-              << '\n';
+         << (isStudent ? "YES" : "NO")
+         << '\n';
 
     cout << "Discount Rule: "
-              << "STUDENT AND ORDER500"
-              << '\n';
+         << "STUDENT AND ORDER500"
+         << '\n';
 
     cout << "Discount Eligible: "
-              << (discountEligible ? "YES" : "NO")
-              << '\n';
+         << (discountEligible ? "YES" : "NO")
+         << '\n';
 
     cout << "Discount Amount: "
-              << discountAmount
-              << " Tk\n";
+         << discountAmount
+         << " Tk\n";
 
     cout << "Final Price: "
-              << finalPrice
-              << " Tk\n";
+         << finalPrice
+         << " Tk\n";
 
     cout << "\n";
     printLine();
@@ -201,27 +195,24 @@ int main() {
             finalPrice
         );
 
-    if (orderSuccessful) {
+    cout << "\n";
 
+    if (orderSuccessful)
+    {
         printLine();
-
         cout << "       ORDER SUCCESSFULLY COMPLETED!\n";
-
         printLine();
 
         cout << "Thank you, "
-                  << customerName
-                  << "!\n";
+             << customerName
+             << "!\n";
     }
-    else {
-
+    else
+    {
         printLine();
-
         cout << "          ORDER FAILED\n";
-
         printLine();
     }
-
 
     return 0;
 }
